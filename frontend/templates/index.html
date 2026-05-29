@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Govt. Hospital Resource Forecast System</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#08142f;
+            color:white;
+        }
+
+        .navbar{
+            width:100%;
+            background:#1e2b45;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:20px;
+            font-weight:bold;
+            color:#38bdf8;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:25px;
+            align-items:center;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+            font-size:16px;
+        }
+
+        .theme-btn{
+            background:#334155;
+            border:none;
+            color:white;
+            padding:10px 15px;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            padding-top:30px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:20px;
+        }
+
+        .card{
+            background:#1e2b45;
+            padding:30px;
+            border-radius:20px;
+        }
+
+        .card h3{
+            color:#cbd5e1;
+            margin-bottom:15px;
+        }
+
+        .card h1{
+            font-size:45px;
+        }
+
+        .green{
+            color:#22c55e;
+        }
+
+        .red{
+            color:#ef4444;
+        }
+
+        .middle-section{
+            display:grid;
+            grid-template-columns:2fr 1fr;
+            gap:25px;
+            margin-top:30px;
+        }
+
+        .chart-box{
+            background:#1e2b45;
+            border-radius:20px;
+            padding:25px;
+            height:400px;
+        }
+
+        .chart-container{
+            position:relative;
+            width:100%;
+            height:300px;
+        }
+
+        .prediction-box{
+            background:#1e2b45;
+            padding:30px;
+            border-radius:20px;
+        }
+
+        .prediction-box h2{
+            margin-bottom:20px;
+        }
+
+        .prediction-box label{
+            display:block;
+            margin-top:18px;
+            margin-bottom:8px;
+        }
+
+        .prediction-box input,
+        .prediction-box select{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:#334155;
+            color:white;
+            font-size:15px;
+        }
+
+        .predict-btn{
+            width:100%;
+            margin-top:25px;
+            padding:16px;
+            border:none;
+            border-radius:12px;
+            background:#38bdf8;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        .results{
+            margin-top:35px;
+            background:#1e2b45;
+            border-radius:20px;
+            padding:25px;
+        }
+
+        .result-item{
+            background:#334155;
+            padding:20px;
+            border-radius:15px;
+            margin-top:15px;
+            font-size:18px;
+        }
+
+        .bottom-section{
+            margin-top:30px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:25px;
+        }
+
+        .alert-box{
+            background:#1e2b45;
+            border-radius:20px;
+            padding:25px;
+        }
+
+        .alert{
+            margin-top:15px;
+            background:#854d0e;
+            padding:18px;
+            border-radius:12px;
+            color:#fde68a;
+        }
+
+        @media(max-width:1100px){
+
+            .cards{
+                grid-template-columns:repeat(2,1fr);
+            }
+
+            .middle-section{
+                grid-template-columns:1fr;
+            }
+
+            .bottom-section{
+                grid-template-columns:1fr;
+            }
+        }
+
+        @media(max-width:700px){
+
+            .cards{
+                grid-template-columns:1fr;
+            }
+
+            .navbar{
+                flex-direction:column;
+                gap:20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            🏥 Govt. Hospital Resource System
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Dashboard</a>
+            <a href="#">Prediction</a>
+            <a href="#">History</a>
+            <a href="#">Alerts</a>
+
+            <button class="theme-btn" id="themeToggle">
+                🌙
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <!-- TOP CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>TOTAL PATIENTS</h3>
+                <h1>1,248</h1>
+                <p class="green">+12% from yesterday</p>
+            </div>
+
+            <div class="card">
+                <h3>BEDS AVAILABLE</h3>
+                <h1>320</h1>
+                <p class="green">+8% from yesterday</p>
+            </div>
+
+            <div class="card">
+                <h3>ICU OCCUPANCY</h3>
+                <h1>78%</h1>
+                <p class="green">+5% from yesterday</p>
+            </div>
+
+            <div class="card">
+                <h3>OXYGEN LEVEL</h3>
+                <h1>62%</h1>
+                <p class="red">-3% from yesterday</p>
+            </div>
+
+        </div>
+
+
+        <!-- MIDDLE SECTION -->
+
+        <div class="middle-section">
+
+            <!-- LINE CHART -->
+
+            <div class="chart-box">
+
+                <h2>Patient Trend (Last 7 Days)</h2>
+
+                <div class="chart-container">
+                    <canvas id="patientTrendChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTION FORM -->
+
+            <div class="prediction-box">
+
+                <h2>Make Prediction</h2>
+
+                <label>Date</label>
+                <input type="date">
+
+                <label>Expected Patients</label>
+                <input type="number" id="patient_count">
+
+                <label>Disease Type</label>
+
+                <select id="disease_type">
+                    <option value="COVID">COVID</option>
+                    <option value="Dengue">Dengue</option>
+                    <option value="Flu">Flu</option>
+                </select>
+
+                <label>Season</label>
+
+                <select id="season">
+                    <option value="Summer">Summer</option>
+                    <option value="Winter">Winter</option>
+                    <option value="Rainy">Rainy</option>
+                </select>
+
+                <label>Occupancy Rate (%)</label>
+                <input type="number" id="occupancy_rate">
+
+                <label>Available Beds</label>
+                <input type="number" id="available_beds">
+
+                <button class="predict-btn"
+                    onclick="predictResources()">
+
+                    Predict Resources
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM SECTION -->
+
+        <div class="bottom-section">
+
+            <!-- PIE CHART -->
+
+            <div class="chart-box">
+
+                <h2>Resource Usage</h2>
+
+                <div class="chart-container">
+                    <canvas id="resourcePieChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div class="results">
+
+                <h2>Prediction Results</h2>
+
+                <div class="result-item">
+                    Beds Required:
+                    <span id="bedsResult">-</span>
+                </div>
+
+                <div class="result-item">
+                    ICU Required:
+                    <span id="icuResult">-</span>
+                </div>
+
+                <div class="result-item">
+                    Oxygen Required:
+                    <span id="oxygenResult">-</span>
+                </div>
+
+                <div class="result-item">
+                    Doctors Required:
+                    <span id="doctorResult">-</span>
+                </div>
+
+                <div class="result-item">
+                    Medicine Units:
+                    <span id="medicineResult">-</span>
+                </div>
+
+                <div class="result-item">
+                    Emergency Level:
+                    <span id="emergencyResult">-</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ALERTS -->
+
+        <div class="alert-box">
+
+            <h2>Recent Alerts</h2>
+
+            <div class="alert">
+                ICU occupancy is above 75% in General Ward
+            </div>
+
+            <div class="alert">
+                Oxygen cylinders need refill in Block B
+            </div>
+
+            <div class="alert">
+                Emergency cases increased by 18% today
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../static/js/script.js"></script>
+
+</body>
+</html>
